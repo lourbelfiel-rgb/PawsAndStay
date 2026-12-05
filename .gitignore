@@ -1,12 +1,11 @@
 .env
-public/assets/
 *.sqlite
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
 .runtime/
-node_modules/
-vendor/
+/node_modules/
+/vendor/
 storage/app/private/*
 storage/framework/cache/*
 storage/framework/sessions/*
