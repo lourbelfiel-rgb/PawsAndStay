@@ -1,0 +1,8 @@
+version: '3'
+http:
+  max_request_size: 6
+  static:
+    forbid:
+      - .php
+      - .htaccess
+    calculate_etag: true

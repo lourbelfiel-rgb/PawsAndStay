@@ -1,0 +1,6 @@
+[test]
+root = "./tests/frontend"
+preload = ["./tests/frontend/setup.ts"]
+
+[run]
+shell = "bun"

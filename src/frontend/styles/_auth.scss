@@ -1,0 +1,63 @@
+// The same anchored frame for login and signup; only the middle scrolls.
+.login-page { position: fixed; inset: 0; height: 100dvh; min-height: 0; overflow: hidden; background: var(--surface-page); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.login-story { margin: 24px 0 24px 24px; border-radius: 48% 48% 8px 8px; min-height: 0; background: #dce4cc; }
+.login-story > img { object-position: 50% 45%; }
+.login-content { width: min(460px, calc(100% - 80px)); height: 100%; min-height: 0; align-self: stretch; padding: clamp(16px, 4dvh, 40px) 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.login-header { min-height: 44px; margin: 0; padding: 0 8px 24px 0; }
+.login-header .brand { font-size: 20px; }
+.login-header .brand img { width: 36px; height: 36px; }
+.auth-mode-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-default); border-radius: 24px; color: var(--text-primary); font-size: .8rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.auth-mode-link:hover { background: var(--surface-sunken); }
+.login-form { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 0; }
+.auth-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px 8px 16px 0; scrollbar-width: none; scrollbar-color: var(--border-default) transparent; }
+.login-content h1 { font-size: clamp(2.8rem, 4vw, 4.25rem); letter-spacing: -.045em; margin-bottom: 32px; }
+.auth-fields { display: grid; gap: 18px; }
+.login-form input:not([type=checkbox]) { height: 48px; padding: 12px 14px; }
+.login-form .password-toggle { height: 48px; width: 48px; }
+.login-form .has-reveal input { padding-right: 48px; }
+.login-form .field-pair { gap: 16px; }
+.auth-submit { padding: 20px 8px max(0px, env(safe-area-inset-bottom)) 0; background: var(--surface-page); }
+.auth-submit > .btn { width: 100%; min-height: 52px; margin: 0; }
+.password-fields.field-pair .field-hint { width: calc(200% + 16px); }
+@media (max-width: 950px) { .login-content { width: calc(100% - 48px); } .login-header .brand { font-size: 17px; } .login-story { margin: 16px 0 16px 16px; } }
+@media (max-width: 700px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-story { display: none; }
+  .login-content { width: min(460px, calc(100% - 48px)); }
+  .login-header .brand { font-size: 20px; }
+  .login-content h1 { font-size: 3.25rem; }
+}
+@media (max-height: 740px) {
+  .login-header { padding-bottom: 12px; }
+  .auth-scroll { padding-top: 12px; }
+  .login-content h1 { margin-bottom: 20px; font-size: 2.8rem; }
+  .auth-fields { gap: 12px; }
+  .auth-submit { padding-top: 12px; }
+}
+@media (max-width: 350px) { .login-header .brand { font-size: 17px; } .login-header .brand img { width: 28px; height: 28px; } .auth-mode-link { padding-inline: 12px; } .login-content { width: calc(100% - 32px); } }
+@media (max-width: 420px) and (max-height: 500px) { .login-header { padding-bottom: 8px; } .auth-scroll { padding-top: 8px; } .login-content h1 { font-size: 2.25rem; } }
+
+// Allow the fixed frame to shrink below its contents' intrinsic width.
+.login-content { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.login-form, .auth-fields { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.login-header { min-width: 0; padding-inline: 8px; }
+.login-header .brand { min-width: 0; }
+.login-header .brand span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.auth-mode-link { flex-shrink: 0; }
+.auth-scroll { min-width: 0; padding-inline: 8px; overflow-x: hidden; }
+.auth-submit { min-width: 0; padding-inline: 8px; }
+.login-content h1 { overflow-wrap: anywhere; }
+@media (max-width: 300px) {
+  .login-form .field-pair { grid-template-columns: minmax(0, 1fr); }
+  .login-form .password-fields.field-pair .field-hint { width: 100%; }
+}
+@media (max-width: 280px) { .login-header .brand span { display: none; } }
+
+.auth-scroll::-webkit-scrollbar { display: none; }
+@media (max-height: 740px) {
+  .auth-scroll { padding-block: 8px; }
+  .login-content h1 { margin-bottom: 16px; }
+  .auth-fields { gap: 10px; }
+  .login-form input:not([type=checkbox]) { height: 44px; padding-block: 10px; }
+  .login-form .password-toggle { height: 44px; }
+}

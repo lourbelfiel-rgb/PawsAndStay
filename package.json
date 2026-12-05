@@ -1,0 +1,44 @@
+{
+  "name": "pawsandstay",
+  "private": true,
+  "packageManager": "bun@1.4.3",
+  "engines": {
+    "bun": ">=1.4.3"
+  },
+  "scripts": {
+    "build": "NODE_ENV=production bun scripts/build.ts",
+    "dev": "NODE_ENV=production bun scripts/dev.ts",
+    "images:webp": "bun scripts/convert-images.ts",
+    "start": "NODE_ENV=production bun scripts/start.ts",
+    "test": "NODE_ENV=production bun --conditions=browser --conditions=svelte test ./tests/frontend",
+    "check": "bun check && svelte-check --tsconfig ./tsconfig.json",
+    "test:php": "php artisan test",
+    "check:php": "php vendor/bin/phpstan analyse --memory-limit=1G",
+    "octane": "php artisan octane:start --server=roadrunner",
+    "format": "oxfmt --write \"{src,scripts,tests}/**/*.{ts,svelte}\" && php vendor/bin/pint",
+    "format:check": "oxfmt --check \"{src,scripts,tests}/**/*.{ts,svelte}\" && php vendor/bin/pint --test"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.0.0",
+    "@fontsource/work-sans": "^5.0.0",
+    "@inertiajs/svelte": "~3.9.0",
+    "bootstrap": "6.0.0-alpha.1",
+    "gsap": "3.15.0",
+    "leaflet": "1.9.4",
+    "lenis": "1.3.26",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "^20.14.6",
+    "@testing-library/dom": "^10.0.0",
+    "@testing-library/svelte": "^5.0.0",
+    "@types/bun": "1.4.2",
+    "@types/leaflet": "^1.9.22",
+    "bun-plugin-svelte": "0.0.6",
+    "happy-dom": "^20.0.0",
+    "oxfmt": "^0.72.0",
+    "sass": "^1.93.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.9.0"
+  }
+}
